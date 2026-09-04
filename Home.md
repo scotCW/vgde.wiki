@@ -1,9 +1,29 @@
 # The Voting Game — Digital
 
-Deployment guides for the three supported auth setups. Each page is a
-complete, self-contained `docker-compose.yml` you can copy straight into
-an empty directory and run — no local clone needed (`build:` points at
-the repo's git URL directly).
+## How to play
+
+- **[Core Rules](Core-Rules)** — what applies no matter what mode or
+  settings you're playing with (anonymity, voting basics, minimum
+  players)
+- Game modes:
+  - **[Classic Count](Game-Mode-Classic-Count)** — fixed number of
+    questions, repeat votes allowed
+  - **[Deck Mode](Game-Mode-Deck-Mode)** — one vote-card per other
+    player, no repeats
+  - **[First to N Cards](Game-Mode-First-to-N-Cards)** — play in batches
+    until someone wins outright
+- Admin options (host-configurable, independent of mode):
+  - **[Tie-Breaking and Reveal](Tie-Breaking-and-Reveal)** — how a tied
+    question gets resolved, and how results become visible
+  - **[Categories and Delegation](Categories-and-Delegation)** —
+    excluding question categories, and handing the mode/category
+    decision to a group vote instead of the host picking alone
+
+## Deploying it yourself
+
+Complete, self-contained `docker-compose.yml` examples for each
+supported auth setup — copy straight into an empty directory and run, no
+local clone needed (`build:` points at the repo's git URL directly):
 
 - **[Deploy: Password + OIDC](Deploy-Password-and-OIDC)** — both login
   paths active at once
@@ -12,6 +32,6 @@ the repo's git URL directly).
 - **[Deploy: Password only](Deploy-Password-only)** — no external
   identity provider, the simplest option
 
-For everything else — game modes, the question bank, security notes,
-running from a local clone instead — see the
+For everything else — the stack, security notes, running from a local
+clone instead — see the
 [main README](https://github.com/scotCW/vgde#readme).
