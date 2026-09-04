@@ -18,6 +18,9 @@
   - **[Categories and Delegation](Categories-and-Delegation)** —
     excluding question categories, and handing the mode/category
     decision to a group vote instead of the host picking alone
+- **[Custom Cards and Your Account](Custom-Cards-and-Accounts)** —
+  writing your own question cards, sharing a deck without a designated
+  host, and deleting your account
 
 ## Deploying it yourself
 
