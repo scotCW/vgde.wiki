@@ -1,4 +1,4 @@
-# The Voting Game — Digital
+# VGDE
 
 ## How to play
 
