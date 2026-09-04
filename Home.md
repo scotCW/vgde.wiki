@@ -21,6 +21,8 @@
 - **[Custom Cards and Your Account](Custom-Cards-and-Accounts)** —
   writing your own question cards, sharing a deck without a designated
   host, and deleting your account
+- **[Finding a Game Again](Finding-a-Game-Again)** — getting back into a
+  game you're already part of without needing its join code
 
 ## Deploying it yourself
 

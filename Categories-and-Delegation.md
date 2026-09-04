@@ -20,10 +20,17 @@ the actually-explicit stuff, and vice versa.
 current [game mode](Game-Mode-Classic-Count)'s question-count needs)
 would leave too few eligible questions, the lobby shows a warning before
 the host hits start — computed client-side with the same filtering logic
-the server uses, so it matches exactly. Starting the game still
-hard-blocks with a clear error if the pool is genuinely too small; the
-warning is just an earlier heads-up, not a separate check that could
-disagree with the real one.
+the server uses, so it matches exactly.
+
+What "too few" actually blocks depends on the mode. Classic Count and
+Deck Mode hard-refuse to start with a clear error the moment the
+eligible pool can't cover what the mode needs — no partial start.
+[First to N Cards](Game-Mode-First-to-N-Cards) is more lenient by
+design (see that page's "Bank exhaustion" section): it'll happily start
+and run with a smaller-than-configured batch size if the pool is
+merely *low*, only refusing outright if excluding categories leaves
+**zero** eligible questions — starting with literally nothing to vote
+on is the one case that's never allowed, in any mode.
 
 ## Delegating decisions to a vote
 

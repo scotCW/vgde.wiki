@@ -45,6 +45,20 @@ underlying "most votes wins" mechanic itself.
 - Anyone can join a session in its lobby up until the host starts it —
   once voting begins, the player list is locked for that game.
 
+## Identifying players
+
+Every player shows up with a small colored icon next to their display
+name — in the lobby, the standings bar, vote-target buttons, tie-break
+prompts, and results. It's generated deterministically from that
+player's id for *this session* (same icon every time you see them
+during this game), purely so a row of similar-sounding names is easier
+to tell apart at a glance while voting. It's derived from the
+session-scoped player record, not your account — it doesn't persist
+across different games, and it doesn't add any new information beyond
+what your display name already shows. Doesn't interact with the
+[anonymity](#anonymity) guarantee above at all; it's just a visual
+stand-in for the name that's already fully visible.
+
 ## Session flow
 
 Every game moves through the same three states regardless of mode:
