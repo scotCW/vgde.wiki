@@ -74,3 +74,6 @@ volumes:
 - Nothing stops you from adding OIDC later — fill in the four variables
   and redeploy, and you're in
   [password + OIDC](Deploy-Password-and-OIDC) territory instead.
+- Once this is up and running, see
+  [Updating a Deployment](Updating-a-Deployment) for how to pull in new
+  changes later.

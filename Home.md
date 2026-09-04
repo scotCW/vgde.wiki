@@ -31,6 +31,8 @@ local clone needed (`build:` points at the repo's git URL directly):
   way in
 - **[Deploy: Password only](Deploy-Password-only)** — no external
   identity provider, the simplest option
+- **[Updating a Deployment](Updating-a-Deployment)** — pulling in new
+  changes for an instance you already have running
 
 For everything else — the stack, security notes, running from a local
 clone instead — see the

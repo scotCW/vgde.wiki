@@ -82,3 +82,6 @@ volumes:
   the repo's own `docker-compose.yml` instead of hardcoding (see
   [the README](https://github.com/scotCW/vgde#configuring-without-a-env-file) for that
   tradeoff).
+- Once this is up and running, see
+  [Updating a Deployment](Updating-a-Deployment) for how to pull in new
+  changes later.
