@@ -28,7 +28,8 @@
 
 Complete, self-contained `docker-compose.yml` examples for each
 supported auth setup — copy straight into an empty directory and run, no
-local clone needed (`build:` points at the repo's git URL directly):
+local clone or build step needed (`image:` pulls a prebuilt image
+straight from GHCR):
 
 - **[Deploy: Password + OIDC](Deploy-Password-and-OIDC)** — both login
   paths active at once

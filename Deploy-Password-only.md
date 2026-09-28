@@ -34,7 +34,7 @@ services:
       retries: 10
 
   app:
-    build: https://github.com/scotCW/vgde.git
+    image: ghcr.io/scotcw/vgde:latest
     restart: unless-stopped
     depends_on:
       db:
