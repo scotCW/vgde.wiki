@@ -98,12 +98,21 @@ dump and restore it:
    `image: postgres:18-alpine` and its volume line to
    `- db-data-18:/var/lib/postgresql`, and add `db-data-18:` under
    the top-level `volumes:` (leave `db-data:` there for now).
-4. Start only the database, then restore into it **before** the app
-   starts, so the app doesn't create empty tables first:
+4. Start only the database and wait for its first-time setup to finish.
+   On a new volume, Postgres reports healthy while setup is still
+   running, then restarts, so a restore started straight away can fail
+   to connect. Wait for `PostgreSQL init process complete` in the log:
    ```bash
    docker compose up -d db
+   docker compose logs -f db   # Ctrl+C once you see "PostgreSQL init process complete" and then "ready to accept connections"
+   ```
+   Then restore into it **before** the app starts, so the app doesn't
+   create empty tables first:
+   ```bash
    docker compose exec -T db psql -U voting_game -d voting_game -v ON_ERROR_STOP=1 < vgde-backup.sql
    ```
+   If the restore fails to connect anyway, nothing was written, so it's
+   safe to run it again.
 5. `docker compose up -d`, then sign in and check **My games** still
    lists your games.
 6. Once you're happy, remove the old volume (`docker volume ls` shows
