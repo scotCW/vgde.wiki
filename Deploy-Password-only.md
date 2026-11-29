@@ -19,14 +19,14 @@ That's it — no OIDC provider, no client registration.
 ```yaml
 services:
   db:
-    image: postgres:16-alpine
+    image: postgres:18-alpine
     restart: unless-stopped
     environment:
       POSTGRES_USER: voting_game
       POSTGRES_PASSWORD: a-real-password-here
       POSTGRES_DB: voting_game
     volumes:
-      - db-data:/var/lib/postgresql/data
+      - db-data:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U voting_game"]
       interval: 5s

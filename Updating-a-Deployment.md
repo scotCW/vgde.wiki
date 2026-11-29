@@ -75,6 +75,44 @@ for what's available. "Updating" then becomes deliberately bumping that
 tag and running `docker compose pull app && docker compose up -d`,
 rather than always tracking `latest`.
 
+## Upgrading Postgres to a new major version (e.g. 16 → 18)
+
+The deploy guides use `postgres:18-alpine`. If your instance was set up
+on an older one (`postgres:16-alpine`), don't just change the tag. Each
+major version stores data in its own format, and the 18 image also
+expects its volume at `/var/lib/postgresql` instead of
+`/var/lib/postgresql/data`. Pointing 18 at your old volume, at either
+path, makes it refuse to start. Your data is safe, but you need to
+dump and restore it:
+
+1. Finish or abandon any game in progress, then stop the app and dump
+   the database:
+   ```bash
+   docker compose stop app
+   docker compose exec db pg_dump -U voting_game voting_game > vgde-backup.sql
+   ```
+   Check `vgde-backup.sql` isn't empty before going further.
+2. `docker compose down` (no `-v`, so the old volume is kept for
+   rollback).
+3. In `docker-compose.yml`, change the `db` service to
+   `image: postgres:18-alpine` and its volume line to
+   `- db-data-18:/var/lib/postgresql`, and add `db-data-18:` under
+   the top-level `volumes:` (leave `db-data:` there for now).
+4. Start only the database, then restore into it **before** the app
+   starts, so the app doesn't create empty tables first:
+   ```bash
+   docker compose up -d db
+   docker compose exec -T db psql -U voting_game -d voting_game -v ON_ERROR_STOP=1 < vgde-backup.sql
+   ```
+5. `docker compose up -d`, then sign in and check **My games** still
+   lists your games.
+6. Once you're happy, remove the old volume (`docker volume ls` shows
+   its full name, e.g. `vgde_db-data`) and the `db-data:` line, and
+   delete `vgde-backup.sql`.
+
+To roll back, switch the `db` service back to the old image, volume
+name and mount path. The old volume is untouched until step 6.
+
 ## Expected downtime
 
 `docker compose up -d` only recreates `app` (its image changed); `db`
